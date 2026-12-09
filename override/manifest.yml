@@ -1,0 +1,50 @@
+modules:
+  jira:issuePanel:
+    - key: dock-clock-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Dock Clock
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  action:
+    - key: get-waiting-action
+      name: Get waiting time
+      function: get-waiting
+      actionVerb: GET
+      description: Returns recorded timestamps, billable waiting time, amount and warnings for one work item.
+      inputs:
+        issueKey:
+          title: Work item key
+          type: string
+          required: true
+          description: Key of the work item, for example OPS-12.
+    - key: list-stops-action
+      name: List claimable stops
+      function: list-stops
+      actionVerb: GET
+      description: Lists work items of a project with a claimable amount (first 50 recorded stops).
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: Key of the Jira project, for example OPS.
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: get-waiting
+      handler: index.getWaiting
+    - key: list-stops
+      handler: index.listStops
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/REPLACE-WITH-forge-register
